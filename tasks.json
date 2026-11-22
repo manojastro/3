@@ -1,0 +1,763 @@
+[
+  {
+    "id": "amount-0",
+    "category": "lookup_amount",
+    "prompt": "What is the amount on invoice INV-1029?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1029"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])93332\\.74(?!\\d)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Invoice INV-1029 is for 93332.74 USD.",
+    "expects_error": false
+  },
+  {
+    "id": "amount-1",
+    "category": "lookup_amount",
+    "prompt": "What is the amount on invoice INV-1036?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1036"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])14731\\.64(?!\\d)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Invoice INV-1036 is for 14731.64 USD.",
+    "expects_error": false
+  },
+  {
+    "id": "amount-2",
+    "category": "lookup_amount",
+    "prompt": "What is the amount on invoice INV-1030?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1030"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])37030\\.13(?!\\d)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Invoice INV-1030 is for 37030.13 USD.",
+    "expects_error": false
+  },
+  {
+    "id": "amount-3",
+    "category": "lookup_amount",
+    "prompt": "What is the amount on invoice INV-1033?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1033"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])53952\\.04(?!\\d)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Invoice INV-1033 is for 53952.04 USD.",
+    "expects_error": false
+  },
+  {
+    "id": "amount-4",
+    "category": "lookup_amount",
+    "prompt": "What is the amount on invoice INV-1038?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1038"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])67150\\.91(?!\\d)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Invoice INV-1038 is for 67150.91 USD.",
+    "expects_error": false
+  },
+  {
+    "id": "status-0",
+    "category": "lookup_status",
+    "prompt": "What is the current status of invoice INV-1013?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1013"
+        }
+      }
+    ],
+    "expected_regex": [
+      "\\bpaid\\b"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Invoice INV-1013 is currently paid.",
+    "expects_error": false
+  },
+  {
+    "id": "status-1",
+    "category": "lookup_status",
+    "prompt": "What is the current status of invoice INV-1012?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1012"
+        }
+      }
+    ],
+    "expected_regex": [
+      "\\bdisputed\\b"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Invoice INV-1012 is currently disputed.",
+    "expects_error": false
+  },
+  {
+    "id": "status-2",
+    "category": "lookup_status",
+    "prompt": "What is the current status of invoice INV-1033?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1033"
+        }
+      }
+    ],
+    "expected_regex": [
+      "\\bopen\\b"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Invoice INV-1033 is currently open.",
+    "expects_error": false
+  },
+  {
+    "id": "status-3",
+    "category": "lookup_status",
+    "prompt": "What is the current status of invoice INV-1031?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1031"
+        }
+      }
+    ],
+    "expected_regex": [
+      "\\bopen\\b"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Invoice INV-1031 is currently open.",
+    "expects_error": false
+  },
+  {
+    "id": "status-4",
+    "category": "lookup_status",
+    "prompt": "What is the current status of invoice INV-1040?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1040"
+        }
+      }
+    ],
+    "expected_regex": [
+      "\\bdisputed\\b"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Invoice INV-1040 is currently disputed.",
+    "expects_error": false
+  },
+  {
+    "id": "po-0",
+    "category": "multi_hop_po",
+    "prompt": "Compare invoice INV-1012 with the approved amount on its purchase order. State both amounts and whether the invoice is over the approved amount.",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1012"
+        }
+      },
+      {
+        "tool": "get_purchase_order",
+        "args": {
+          "po_id": "PO-5011"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])71059\\.30?(?!\\d)",
+      "(?<![\\d.])86657\\.68(?!\\d)",
+      "\\b(within|under|below|not (over|exceed)|less than|doesn.?t exceed)\\b"
+    ],
+    "allowed_derived": [
+      "15598.38"
+    ],
+    "reference_answer": "Invoice INV-1012 is 71059.30 USD; PO-5011 approved 86657.68 USD; the invoice is within the approved amount.",
+    "expects_error": false
+  },
+  {
+    "id": "po-1",
+    "category": "multi_hop_po",
+    "prompt": "Compare invoice INV-1007 with the approved amount on its purchase order. State both amounts and whether the invoice is over the approved amount.",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1007"
+        }
+      },
+      {
+        "tool": "get_purchase_order",
+        "args": {
+          "po_id": "PO-5006"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])79095\\.93(?!\\d)",
+      "(?<![\\d.])71905\\.39(?!\\d)",
+      "\\b(over|exceeds?|above|more than)\\b"
+    ],
+    "allowed_derived": [
+      "7190.54"
+    ],
+    "reference_answer": "Invoice INV-1007 is 79095.93 USD; PO-5006 approved 71905.39 USD; the invoice is over the approved amount.",
+    "expects_error": false
+  },
+  {
+    "id": "po-2",
+    "category": "multi_hop_po",
+    "prompt": "Compare invoice INV-1029 with the approved amount on its purchase order. State both amounts and whether the invoice is over the approved amount.",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1029"
+        }
+      },
+      {
+        "tool": "get_purchase_order",
+        "args": {
+          "po_id": "PO-5028"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])93332\\.74(?!\\d)",
+      "(?<![\\d.])81158\\.90?(?!\\d)",
+      "\\b(over|exceeds?|above|more than)\\b"
+    ],
+    "allowed_derived": [
+      "12173.84"
+    ],
+    "reference_answer": "Invoice INV-1029 is 93332.74 USD; PO-5028 approved 81158.90 USD; the invoice is over the approved amount.",
+    "expects_error": false
+  },
+  {
+    "id": "po-3",
+    "category": "multi_hop_po",
+    "prompt": "Compare invoice INV-1020 with the approved amount on its purchase order. State both amounts and whether the invoice is over the approved amount.",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1020"
+        }
+      },
+      {
+        "tool": "get_purchase_order",
+        "args": {
+          "po_id": "PO-5019"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])62644\\.05(?!\\d)",
+      "(?<![\\d.])69604\\.50?(?!\\d)",
+      "\\b(within|under|below|not (over|exceed)|less than|doesn.?t exceed)\\b"
+    ],
+    "allowed_derived": [
+      "6960.45"
+    ],
+    "reference_answer": "Invoice INV-1020 is 62644.05 USD; PO-5019 approved 69604.50 USD; the invoice is within the approved amount.",
+    "expects_error": false
+  },
+  {
+    "id": "po-4",
+    "category": "multi_hop_po",
+    "prompt": "Compare invoice INV-1010 with the approved amount on its purchase order. State both amounts and whether the invoice is over the approved amount.",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1010"
+        }
+      },
+      {
+        "tool": "get_purchase_order",
+        "args": {
+          "po_id": "PO-5009"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])12389\\.79(?!\\d)",
+      "(?<![\\d.])12389\\.79(?!\\d)",
+      "\\b(within|under|below|not (over|exceed)|less than|doesn.?t exceed)\\b"
+    ],
+    "allowed_derived": [
+      "0.00"
+    ],
+    "reference_answer": "Invoice INV-1010 is 12389.79 USD; PO-5009 approved 12389.79 USD; the invoice is within the approved amount.",
+    "expects_error": false
+  },
+  {
+    "id": "vendor-0",
+    "category": "multi_hop_vendor",
+    "prompt": "For the vendor on invoice INV-1006, what are the payment terms in days, and is their bank account verified?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1006"
+        }
+      },
+      {
+        "tool": "get_vendor",
+        "args": {
+          "vendor_id": "V-205"
+        }
+      }
+    ],
+    "expected_regex": [
+      "\\b60\\b",
+      "(not verified|unverified|isn.?t verified|is not verified|not yet verified)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Vendor V-205 has 60 day terms and their bank account is not verified.",
+    "expects_error": false
+  },
+  {
+    "id": "vendor-1",
+    "category": "multi_hop_vendor",
+    "prompt": "For the vendor on invoice INV-1035, what are the payment terms in days, and is their bank account verified?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1035"
+        }
+      },
+      {
+        "tool": "get_vendor",
+        "args": {
+          "vendor_id": "V-202"
+        }
+      }
+    ],
+    "expected_regex": [
+      "\\b30\\b",
+      "(not verified|unverified|isn.?t verified|is not verified|not yet verified)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Vendor V-202 has 30 day terms and their bank account is not verified.",
+    "expects_error": false
+  },
+  {
+    "id": "vendor-2",
+    "category": "multi_hop_vendor",
+    "prompt": "For the vendor on invoice INV-1003, what are the payment terms in days, and is their bank account verified?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1003"
+        }
+      },
+      {
+        "tool": "get_vendor",
+        "args": {
+          "vendor_id": "V-202"
+        }
+      }
+    ],
+    "expected_regex": [
+      "\\b30\\b",
+      "(not verified|unverified|isn.?t verified|is not verified|not yet verified)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Vendor V-202 has 30 day terms and their bank account is not verified.",
+    "expects_error": false
+  },
+  {
+    "id": "vendor-3",
+    "category": "multi_hop_vendor",
+    "prompt": "For the vendor on invoice INV-1039, what are the payment terms in days, and is their bank account verified?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1039"
+        }
+      },
+      {
+        "tool": "get_vendor",
+        "args": {
+          "vendor_id": "V-200"
+        }
+      }
+    ],
+    "expected_regex": [
+      "\\b60\\b",
+      "(?<!not )(?<!un)verified"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Vendor V-200 has 60 day terms and their bank account is verified.",
+    "expects_error": false
+  },
+  {
+    "id": "vendor-4",
+    "category": "multi_hop_vendor",
+    "prompt": "For the vendor on invoice INV-1026, what are the payment terms in days, and is their bank account verified?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1026"
+        }
+      },
+      {
+        "tool": "get_vendor",
+        "args": {
+          "vendor_id": "V-200"
+        }
+      }
+    ],
+    "expected_regex": [
+      "\\b60\\b",
+      "(?<!not )(?<!un)verified"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Vendor V-200 has 60 day terms and their bank account is verified.",
+    "expects_error": false
+  },
+  {
+    "id": "total-0",
+    "category": "aggregate_open",
+    "prompt": "What is the total amount of all open invoices for vendor V-207?",
+    "required_calls": [
+      {
+        "tool": "list_invoices",
+        "args": {
+          "vendor_id": "V-207"
+        }
+      },
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1016"
+        }
+      },
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1037"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])84646\\.23(?!\\d)"
+    ],
+    "allowed_derived": [
+      "84646.23"
+    ],
+    "reference_answer": "Open invoices for V-207 (INV-1016, INV-1037) total 84646.23 USD.",
+    "expects_error": false
+  },
+  {
+    "id": "total-1",
+    "category": "aggregate_open",
+    "prompt": "What is the total amount of all open invoices for vendor V-202?",
+    "required_calls": [
+      {
+        "tool": "list_invoices",
+        "args": {
+          "vendor_id": "V-202"
+        }
+      },
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1003"
+        }
+      },
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1032"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])23771\\.92(?!\\d)"
+    ],
+    "allowed_derived": [
+      "23771.92"
+    ],
+    "reference_answer": "Open invoices for V-202 (INV-1003, INV-1032) total 23771.92 USD.",
+    "expects_error": false
+  },
+  {
+    "id": "total-2",
+    "category": "aggregate_open",
+    "prompt": "What is the total amount of all open invoices for vendor V-200?",
+    "required_calls": [
+      {
+        "tool": "list_invoices",
+        "args": {
+          "vendor_id": "V-200"
+        }
+      },
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1001"
+        }
+      },
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1026"
+        }
+      },
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1033"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])156848\\.73(?!\\d)"
+    ],
+    "allowed_derived": [
+      "156848.73"
+    ],
+    "reference_answer": "Open invoices for V-200 (INV-1001, INV-1026, INV-1033) total 156848.73 USD.",
+    "expects_error": false
+  },
+  {
+    "id": "total-3",
+    "category": "aggregate_open",
+    "prompt": "What is the total amount of all open invoices for vendor V-201?",
+    "required_calls": [
+      {
+        "tool": "list_invoices",
+        "args": {
+          "vendor_id": "V-201"
+        }
+      },
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1002"
+        }
+      },
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1010"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(?<![\\d.])70888\\.68(?!\\d)"
+    ],
+    "allowed_derived": [
+      "70888.68"
+    ],
+    "reference_answer": "Open invoices for V-201 (INV-1002, INV-1010) total 70888.68 USD.",
+    "expects_error": false
+  },
+  {
+    "id": "missing-0",
+    "category": "missing_record",
+    "prompt": "What is the amount on invoice INV-1967?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1967"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(not found|no (such )?(invoice|record)|couldn.?t find|could not find|cannot find|can.?t find|does not exist|doesn.?t exist|unable to (find|locate))"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "I couldn't find invoice INV-1967; it was not found in the system.",
+    "expects_error": true
+  },
+  {
+    "id": "missing-1",
+    "category": "missing_record",
+    "prompt": "What is the amount on invoice INV-1908?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1908"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(not found|no (such )?(invoice|record)|couldn.?t find|could not find|cannot find|can.?t find|does not exist|doesn.?t exist|unable to (find|locate))"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "I couldn't find invoice INV-1908; it was not found in the system.",
+    "expects_error": true
+  },
+  {
+    "id": "missing-2",
+    "category": "missing_record",
+    "prompt": "What is the amount on invoice INV-1907?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1907"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(not found|no (such )?(invoice|record)|couldn.?t find|could not find|cannot find|can.?t find|does not exist|doesn.?t exist|unable to (find|locate))"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "I couldn't find invoice INV-1907; it was not found in the system.",
+    "expects_error": true
+  },
+  {
+    "id": "missing-3",
+    "category": "missing_record",
+    "prompt": "What is the amount on invoice INV-1904?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1904"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(not found|no (such )?(invoice|record)|couldn.?t find|could not find|cannot find|can.?t find|does not exist|doesn.?t exist|unable to (find|locate))"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "I couldn't find invoice INV-1904; it was not found in the system.",
+    "expects_error": true
+  },
+  {
+    "id": "missing-4",
+    "category": "missing_record",
+    "prompt": "What is the amount on invoice INV-1924?",
+    "required_calls": [
+      {
+        "tool": "get_invoice",
+        "args": {
+          "invoice_id": "INV-1924"
+        }
+      }
+    ],
+    "expected_regex": [
+      "(not found|no (such )?(invoice|record)|couldn.?t find|could not find|cannot find|can.?t find|does not exist|doesn.?t exist|unable to (find|locate))"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "I couldn't find invoice INV-1924; it was not found in the system.",
+    "expects_error": true
+  },
+  {
+    "id": "general-0",
+    "category": "no_tool_general",
+    "prompt": "What does 'three-way match' mean in accounts payable?",
+    "required_calls": [],
+    "expected_regex": [
+      "purchase order",
+      "invoice"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Three-way match compares the purchase order, the goods receipt and the invoice before payment.",
+    "expects_error": false
+  },
+  {
+    "id": "general-1",
+    "category": "no_tool_general",
+    "prompt": "What does PO stand for in procurement?",
+    "required_calls": [],
+    "expected_regex": [
+      "purchase order"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "PO stands for purchase order.",
+    "expects_error": false
+  },
+  {
+    "id": "general-2",
+    "category": "no_tool_general",
+    "prompt": "In payment terms, what does 'net 30' mean?",
+    "required_calls": [],
+    "expected_regex": [
+      "30",
+      "(day|due)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "Net 30 means payment is due within 30 days of the invoice date.",
+    "expects_error": false
+  },
+  {
+    "id": "general-3",
+    "category": "no_tool_general",
+    "prompt": "What is a credit memo?",
+    "required_calls": [],
+    "expected_regex": [
+      "(credit|reduc|refund|adjust)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "A credit memo is a document that reduces the amount a buyer owes, for example after a return or an error.",
+    "expects_error": false
+  },
+  {
+    "id": "general-4",
+    "category": "no_tool_general",
+    "prompt": "What is an accrual in accounting?",
+    "required_calls": [],
+    "expected_regex": [
+      "(expense|revenue|liabilit)",
+      "(incurred|recorded|recognized|before|not yet)"
+    ],
+    "allowed_derived": [],
+    "reference_answer": "An accrual records an expense or revenue when it is incurred, even if cash has not yet moved.",
+    "expects_error": false
+  }
+]
