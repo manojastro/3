@@ -518,3 +518,154 @@ Keep all text and the layout the same, but make it more minimal: more whitespace
 ```
 Recreate this exact newsletter as a landscape image (1536 x 1024, 3:2) for display screens. Keep all text, colours and fonts identical. Rearrange the sections into columns.
 ```
+
+---
+
+# Approved master content: alternative layouts
+
+The prompts below use the approved master content word for word (the five 3-sentence AI descriptions, the example strips, the impact cards and the polished Coming next). Run each in a **new chat**.
+
+## PROMPT B: Navy Sidebar Layout
+
+```
+Create a professional, minimalist corporate newsletter as a single tall portrait image (1024 x 1536, 2:3). Style: a premium corporate report with a navy sidebar on the left and a wide white main column on the right.
+
+STYLE
+- Calm, muted, professional. Flat design, generous whitespace, thin line icons, no heavy shadows.
+- Colours (use only these): navy #0B1F3A (sidebar background and headings), muted blue #4A6FA5 (accents, icons, highlighted words), pale blue-grey #F3F6FA (example strips and soft backgrounds), body text grey-navy #3A4556, soft green #2E9E6A (check marks only), white #FFFFFF (main background and sidebar text).
+- Typography: one clean sans-serif family (Inter / Helvetica style). Clear hierarchy. Body text at a comfortable reading size with relaxed line spacing, never condensed or squeezed.
+
+LAYOUT
+1. HEADER (full width, white): top-left the word "Cognizant" as a simple navy wordmark. Top-right, small grey text "IT Infra Service Desk – CIS  /  December 2026". Below: the large navy title, the subtitle and the intro paragraph. Right of the title, a small flat line illustration of a laptop whose screen shows a headset icon, a small muted-blue rounded badge with white text "AI" and a sparkle, and a soft green check mark. Thin divider line below the header.
+2. BODY, split into two columns:
+   - LEFT SIDEBAR (about 30% width, navy #0B1F3A, full height of the body):
+     • Heading in white: "The impact so far"
+     • Four stacked stat blocks separated by thin light lines. Each has a small white line icon, a big bold white number, a short bold white label and a small light grey-blue (#C9D4E5) context line.
+     • Then the heading in white: "Coming next"
+     • Five short items, each with a small muted label in light blue (#9FB4D6) and white text.
+   - MAIN COLUMN (about 70% width, white): the five AI sections stacked vertically, separated by thin light dividers. Each section: a small muted-blue line icon beside the bold navy title; the 3-sentence description below it (a few key phrases in bold muted blue, no labels); then an example strip in a pale blue-grey rounded box (#F3F6FA), in italic, with the user's words in bold quotes, a thin arrow → and the outcome, ending with a small soft green check mark.
+3. FOOTER (full width): a thin muted-blue line, then the bold navy closing line on the left.
+
+EXACT TEXT (render exactly as written, nothing added or removed)
+
+Header
+Top-right: "IT Infra Service Desk – CIS  /  December 2026"
+Title: "Service Desk AI Initiatives 2026 and Their Impact"
+Subtitle: "Faster fixes. Fewer steps. Help that fits your issue."
+Intro: "In 2026, AI came to every Service Desk channel. Describe your issue in chat, on a call or in a ticket. Some fixes happen before you even ask."
+
+Main column
+
+1C AI Assistant
+"Your single chat for IT, HR and finance help, inside OneCognizant (1C). Behind one conversation, a team of specialist AI agents works out what you need and responds: fixing a slow laptop with a remote script, raising software or hardware requests from the catalog, or applying for leave. If a fix doesn't work, it shows a short summary of the right knowledge article, with a link to the full guide."
+Example strip: "I need VS Code." → Request raised in seconds, right in the chat ✓
+
+Genesys AI Helpline
+"Call the service desk and simply describe your issue in your own words, with no menus to navigate. The AI understands the problem and resolves eligible issues during the call, such as unlocking your account, resetting your password or MFA, or sending you a fix by email while it talks you through the steps. If you need a person, you go straight to the right team, and the keypad menu is still available."
+Example strip: "I'm locked out." → Unlocked before the call ends ✓
+
+Engage AI
+"As soon as you raise a ticket, Engage AI reads your description and works out what's wrong. It suggests clear self-help steps or a one-click fix, such as updating a driver, so you can resolve the issue yourself straight away. If the issue persists, the ticket moves to an engineer automatically, with nothing lost."
+Example strip: "I can't hear my teammates." → One-click audio driver update, back on the call in minutes ✓
+
+Expert Co-Resolve
+"An AI co-pilot for every service desk engineer, formerly known as Resolver AI. When your ticket is assigned, it reads the details and recommends a proven, step-by-step resolution plan, drawn from issues we've already solved. Engineers fix complex issues faster and right the first time, without waiting for a lead or specialist."
+Example strip: "My Outlook won't sync." → Fixed on the first attempt ✓
+
+Proactive AI
+"Your device is checked automatically on a regular schedule, with no action needed from you. It looks for early warning signs such as slow startup, frozen apps, network delays, a large Outlook file or an oversized browser cache. When it finds one, it fixes it in the background before it affects your work."
+Example strip: A slow browser, never reported → Cache cleared before it became a problem ✓
+
+Sidebar
+Heading: "The impact so far"
+[chat icon] "79%" / "Chats resolved by AI" / "Endpoint chats on 1C AI Assistant, 1–10 Dec"
+[phone icon] "187" / "Issues you can simply say" / "on the Genesys AI Helpline"
+[sparkle icon] "111+ TB" / "Browser cache cleared" / "automatically, in the background"
+[ticket icon] "~13K" / "Fewer manual tickets" / "Sep 2025 compared with Aug 2026"
+
+Heading: "Coming next"
+Chat: "Available to all users, with ARIYA device insights and Intune, Company Portal and ServiceNow requests in chat"
+Phone: "Nexthink fixes started from your call, VPN and Zscaler checks with your consent, and ticket updates by voice"
+Tickets: "Remote fixes applied straight from your ticket, plus guided hardware and software requests"
+Engineers: "Live knowledge suggestions, full ticket history analysis, and AD, Intune and Nexthink built in"
+Device care: "Automatic driver and firmware updates after crashes, plus proactive Teams and Office repairs"
+
+Footer: "Less time fixing, more time doing."
+
+STRICT RULES
+- Render every word and number exactly as written, with correct spelling. Do not add, remove or invent any text, numbers, dates, logos, QR codes or watermarks.
+- Body text must be the same size in all five AI sections and never condensed. Wrap long lines instead of squeezing them.
+- No robots, glowing brains, circuit boards, neon, sci-fi imagery or stock-photo people.
+- Perfect alignment, equal spacing between sections, nothing overlapping, cropped or cut off at the edges.
+```
+
+## PROMPT D: New Joiner's First Week (Timeline)
+
+```
+Create a professional, minimalist corporate newsletter as a single tall portrait image (1024 x 1536, 2:3). Theme: a new joiner's first week, shown as a vertical Monday-to-Friday journey timeline. Each day the new joiner meets a different IT issue and a different service desk AI, and gets fast support.
+
+STYLE
+- Calm, muted, professional. Flat design, generous whitespace, thin line icons, no heavy shadows.
+- Colours (use only these): navy #0B1F3A (headings), muted blue #4A6FA5 (timeline line, day badges, icons, highlighted words), pale blue-grey #F3F6FA (example strips and soft backgrounds), body text grey-navy #3A4556, soft green #2E9E6A (check marks only), white #FFFFFF (background and cards).
+- Typography: one clean sans-serif family (Inter / Helvetica style). Clear hierarchy. Body text at a comfortable reading size with relaxed line spacing, never condensed or squeezed.
+
+LAYOUT (top to bottom)
+1. HEADER: top-left the word "Cognizant" as a simple navy wordmark. Top-right, small grey text "IT Infra Service Desk – CIS  /  December 2026". Then the large navy title, a story headline in muted blue, and the intro. Beside the intro, a small, simple, flat line-art avatar symbol (neutral head-and-shoulders outline, not a realistic person) with the small label "Alex, new joiner". Thin divider below.
+2. TIMELINE: a thin vertical muted-blue line on the left with five circular muted-blue day badges with white text (MON, TUE, WED, THU, FRI). Next to each badge is a white card with a thin light border and rounded corners, containing: a small muted-blue line icon beside the bold navy AI name; the 3-sentence description (no labels); and the "Alex's moment" strip in a pale blue-grey rounded box (#F3F6FA), in italic, with Alex's words in bold quotes, a thin arrow → and the outcome, ending with a small soft green check mark.
+3. WRAP-UP: one centred bold navy line.
+4. "The impact so far": four equal white cards on a pale blue-grey band, each with a small muted-blue line icon, a big bold navy number, a short bold label and a small grey context line.
+5. "What's coming next": a two-column table with muted-blue labels on the left, text on the right and thin divider lines.
+6. FOOTER: a thin muted-blue line, then the bold navy closing line.
+
+EXACT TEXT (render exactly as written, nothing added or removed)
+
+Header
+Top-right: "IT Infra Service Desk – CIS  /  December 2026"
+Title: "Service Desk AI Initiatives 2026 and Their Impact"
+Story headline: "Alex's first week: 5 issues, almost no waiting"
+Avatar label: "Alex, new joiner"
+Intro: "Meet Alex, who joined us this Monday. Every day brought a new IT issue, and every time AI got Alex sorted fast, across chat, phone, tickets and even before Alex had to ask."
+
+MON · 1C AI Assistant
+"Your single chat for IT, HR and finance help, inside OneCognizant (1C). Behind one conversation, a team of specialist AI agents works out what you need and responds: fixing a slow laptop with a remote script, raising software or hardware requests from the catalog, or applying for leave. If a fix doesn't work, it shows a short summary of the right knowledge article, with a link to the full guide."
+Alex's moment: "I need VS Code." → Request raised in seconds, right in the chat ✓
+
+TUE · Genesys AI Helpline
+"Call the service desk and simply describe your issue in your own words, with no menus to navigate. The AI understands the problem and resolves eligible issues during the call, such as unlocking your account, resetting your password or MFA, or sending you a fix by email while it talks you through the steps. If you need a person, you go straight to the right team, and the keypad menu is still available."
+Alex's moment: "I'm locked out." → Unlocked before the call ends, just in time for the team meeting ✓
+
+WED · Engage AI
+"As soon as you raise a ticket, Engage AI reads your description and works out what's wrong. It suggests clear self-help steps or a one-click fix, such as updating a driver, so you can resolve the issue yourself straight away. If the issue persists, the ticket moves to an engineer automatically, with nothing lost."
+Alex's moment: "I can't hear my teammates." → One-click audio driver update, back on the call in minutes ✓
+
+THU · Expert Co-Resolve
+"An AI co-pilot for every service desk engineer, formerly known as Resolver AI. When your ticket is assigned, it reads the details and recommends a proven, step-by-step resolution plan, drawn from issues we've already solved. Engineers fix complex issues faster and right the first time, without waiting for a lead or specialist."
+Alex's moment: "My Outlook won't sync." → Fixed on the first attempt ✓
+
+FRI · Proactive AI
+"Your device is checked automatically on a regular schedule, with no action needed from you. It looks for early warning signs such as slow startup, frozen apps, network delays, a large Outlook file or an oversized browser cache. When it finds one, it fixes it in the background before it affects your work."
+Alex's moment: A slow browser, never reported → Cache cleared before it became a problem ✓
+
+Wrap-up: "5 issues. 5 channels. Almost no waiting."
+
+Heading: "The impact so far"
+[chat icon] "79%" / "Chats resolved by AI" / "Endpoint chats on 1C AI Assistant, 1–10 Dec"
+[phone icon] "187" / "Issues you can simply say" / "on the Genesys AI Helpline"
+[sparkle icon] "111+ TB" / "Browser cache cleared" / "automatically, in the background"
+[ticket icon] "~13K" / "Fewer manual tickets" / "Sep 2025 compared with Aug 2026"
+
+Heading: "What's coming next"
+Chat: "Available to all users, with ARIYA device insights and Intune, Company Portal and ServiceNow requests in chat"
+Phone: "Nexthink fixes started from your call, VPN and Zscaler checks with your consent, and ticket updates by voice"
+Tickets: "Remote fixes applied straight from your ticket, plus guided hardware and software requests"
+Engineers: "Live knowledge suggestions, full ticket history analysis, and AD, Intune and Nexthink built in"
+Device care: "Automatic driver and firmware updates after crashes, plus proactive Teams and Office repairs"
+
+Footer: "Less time fixing, more time doing."
+
+STRICT RULES
+- Render every word and number exactly as written, with correct spelling. Do not add, remove or invent any text, numbers, dates, logos, QR codes or watermarks.
+- Body text must be the same size in all five day cards and never condensed. Wrap long lines instead of squeezing them.
+- No realistic people or faces, no robots, glowing brains, circuit boards, neon or sci-fi imagery.
+- Day badges sit exactly on the timeline line. All cards have equal width and spacing. Nothing overlaps, is cropped or cut off at the edges.
+```
